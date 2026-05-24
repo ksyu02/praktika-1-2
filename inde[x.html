@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Sweet Recipes</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+<body>
+
+    <!-- РЕГИСТРАЦИЯ -->
+
+    <div
+        class="auth-modal"
+        id="authModal"
+    >
+
+        <div class="auth-content">
+
+            <span class="close-auth">
+                ×
+            </span>
+
+            <h2>Регистрация</h2>
+
+            <input
+                type="text"
+                id="regName"
+                placeholder="Введите имя"
+            >
+
+            <input
+                type="email"
+                id="regEmail"
+                placeholder="Введите email"
+            >
+
+            <input
+                type="password"
+                id="regPassword"
+                placeholder="Введите пароль"
+            >
+
+            <label>
+                Загрузить фото профиля
+            </label>
+
+            <input
+                type="file"
+                id="regAvatar"
+                accept="image/*"
+            >
+
+            <button
+                id="registerBtn"
+                disabled
+            >
+                Зарегистрироваться
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <div class="logo">
+            🍰 Sweet Recipes
+        </div>
+
+        <button
+            class="add-btn"
+            id="openForm"
+        >
+            + Добавить рецепт
+        </button>
+
+    </header>
+
+    <!-- ВКЛАДКИ -->
+
+    <nav class="tabs">
+
+        <button
+            class="tab active"
+            id="catalogTab"
+        >
+            📋 Каталог
+        </button>
+
+        <button
+            class="tab"
+            id="favoriteTab"
+        >
+            ❤️ Избранное
+        </button>
+
+        <button
+            class="tab"
+            id="addTab"
+        >
+            ➕ Добавить
+        </button>
+
+        <button
+            class="tab"
+            id="profileTab"
+        >
+            👤 Мой профиль
+        </button>
+
+    </nav>
+
+    <!-- ПОИСК -->
+
+    <section class="controls">
+
+        <input
+            type="text"
+            id="search"
+            placeholder="🔍 Поиск рецептов..."
+        >
+
+        <div class="filters">
+
+            <button
+                class="filter-btn active"
+                data-category="Все"
+            >
+                Все
+            </button>
+
+            <button
+                class="filter-btn"
+                data-category="Супы"
+            >
+                Супы
+            </button>
+
+            <button
+                class="filter-btn"
+                data-category="Салаты"
+            >
+                Салаты
+            </button>
+
+            <button
+                class="filter-btn"
+                data-category="Десерты"
+            >
+                Десерты
+            </button>
+
+            <button
+                class="filter-btn"
+                data-category="Горячее"
+            >
+                Горячее
+            </button>
+
+            <button
+                class="filter-btn"
+                data-category="Напитки"
+            >
+                Напитки
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- ДОБАВЛЕНИЕ РЕЦЕПТА -->
+
+    <section
+        class="add-recipe-form"
+        id="recipeForm"
+    >
+
+        <h2>Добавить рецепт</h2>
+
+        <input
+            type="text"
+            id="recipeName"
+            placeholder="Название рецепта"
+        >
+
+        <select id="recipeCategory">
+
+            <option>Супы</option>
+            <option>Салаты</option>
+            <option>Десерты</option>
+            <option>Горячее</option>
+            <option>Напитки</option>
+
+        </select>
+
+        <textarea
+            id="recipeDesc"
+            placeholder="Краткое описание"
+        ></textarea>
+
+        <textarea
+            id="recipeIngredients"
+            placeholder="Ингредиенты"
+        ></textarea>
+
+        <textarea
+            id="recipeSteps"
+            placeholder="Инструкция"
+   ></textarea>
+
+        <input
+            type="text"
+            id="recipeImage"
+            placeholder="Путь к фото"
+        >
+
+        <button id="saveRecipe">
+            Сохранить рецепт
+        </button>
+
+    </section>
+
+    <!-- КАРТОЧКИ -->
+
+    <section
+        class="recipes"
+        id="recipesContainer"
+    ></section>
+
+    <!-- ИЗБРАННОЕ -->
+
+    <section
+        class="favorites-section"
+        id="favoritesSection"
+    >
+
+        <h2>
+            ❤️ Избранные рецепты
+        </h2>
+
+        <div
+            class="recipes"
+            id="favoritesContainer"
+        ></div>
+
+    </section>
+
+    <!-- ПРОФИЛЬ -->
+
+    <section
+        class="profile-section"
+        id="profileSection"
+    >
+
+        <div class="profile-card">
+
+            <img
+                src="images/default-avatar.jpg"
+                class="profile-avatar"
+            >
+
+            <div class="profile-left">
+
+                <h2 id="profileName">
+                    Гость
+                </h2>
+
+                <p
+                    class="email"
+                    id="profileEmail"
+                >
+                    Войдите в аккаунт
+                </p>
+
+                <button
+                    class="profile-login-btn"
+                    id="openAuthFromProfile"
+                >
+                    Войти в аккаунт
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- МОДАЛЬНОЕ ОКНО -->
+
+    <div
+        class="modal"
+        id="modal"
+    >
+
+        <div class="modal-content">
+
+            <span class="close">
+                ×
+            </span>
+
+            <img id="modalImage">
+
+            <h2 id="modalTitle"></h2>
+
+            <p id="modalCategory"></p>
+
+            <p id="modalDesc"></p>
+
+            <h3>Ингредиенты:</h3>
+
+            <p id="modalIngredients"></p>
+
+            <h3>Приготовление:</h3>
+
+            <p id="modalSteps"></p>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
