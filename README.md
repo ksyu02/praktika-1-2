@@ -120,14 +120,6 @@ favorites	user_id (FK → users.id), recipe_id (FK → recipes.id), состав
 Типы данных: INTEGER, VARCHAR, TEXT.
 Связи: users 1:M recipes, users 1:M favorites, recipes 1:M favorites, итоговая users M:N recipes.
 
-https://images/er_diagram.png
-
-Реализация в СУБД (SQLite)
-
-https://images/db_structure.png
-
-Выполнение SQL-запросов
-
 SELECT с WHERE (десерты)
 
 sql
